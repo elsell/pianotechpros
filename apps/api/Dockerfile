@@ -6,7 +6,7 @@ COPY apps/api/go.mod apps/api/go.sum* ./
 RUN go mod download
 COPY apps/api .
 RUN CGO_ENABLED=0 go build -o /out/ ./cmd/server ./cmd/schema ./cmd/migrate ./cmd/spicedb-runtime-proxy ./cmd/audit-retention
-FROM registry.access.redhat.com/hi/static:latest-1782367629@sha256:4c1752f4eabb162d15e26f84909725a3ef516f5753211fcb6ad7d76e6fd519e5
+FROM registry.access.redhat.com/hi/static:latest-1797292096@sha256:a40de62106cb9a119a7877dd1ebfa91ba7a3e6f1b300ee6cb299eaa48e348d3d
 COPY --from=build /out/server /app
 COPY --from=build /out/schema /schema
 COPY --from=build /out/migrate /migrate
